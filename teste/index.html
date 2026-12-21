@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Trader | Teste os robôs por 7 dias</title>
+<meta name="claude:search" content="Página de vendas escura em preto e verde de três robôs de day trade para o mini índice na plataforma Profit. Abre com um vídeo vertical de resultado e mostra gráficos de candles animados em simulação ilustrativa, cards dos robôs, prints da comunidade VIP, vídeo de resultado no topo, tabela manual versus robô, chamada para teste de 7 dias e perguntas frequentes.">
+<meta name="description" content="3 robôs de day trade para o mini índice no Profit. Software que roda na sua conta e executa o plano sem emoção. Veja na prática: teste por 7 dias.">
+<meta property="og:title" content="Alpha Trader | 3 robôs para o mini índice">
+<meta property="og:image" content="../logo.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../logo.jpg">
+<style>
+:root{--v:#3CCC0C;--vc:#6CD818;--ve:#18C00C;--bg:#000;--card:#111;--card2:#1A1A1A;--borda:#242424;--t:#fff;--s:#B4B4B4;--r:#ff4d4d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topo{background:linear-gradient(90deg,var(--ve),var(--vc));color:#000;text-align:center;font-weight:700;font-size:14px;padding:9px 12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--borda)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;text-decoration:none}
+.marca img{width:38px;height:38px;border-radius:50%;border:1px solid var(--v)}
+.menu{display:flex;gap:22px;font-size:14px;color:var(--s)}
+.menu a{text-decoration:none}.menu a:hover{color:var(--v)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,var(--ve),var(--vc));color:#000;font-weight:800;text-decoration:none;border-radius:12px;padding:15px 26px;font-size:16px;text-transform:uppercase;letter-spacing:.3px;border:0;cursor:pointer;box-shadow:0 0 0 0 rgba(60,204,12,.5);animation:pulso 2.4s infinite;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:10px 18px;font-size:13px;animation:none}
+.btn.ghost{background:transparent;color:var(--t);border:1px solid #3a3a3a;animation:none}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(60,204,12,.5)}70%{box-shadow:0 0 0 16px rgba(60,204,12,0)}100%{box-shadow:0 0 0 0 rgba(60,204,12,0)}}
+section{padding:84px 0}
+.tag{display:inline-block;color:var(--v);border:1px solid rgba(60,204,12,.4);background:rgba(60,204,12,.08);border-radius:999px;font-size:12.5px;font-weight:700;padding:5px 12px;letter-spacing:.6px;text-transform:uppercase}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;font-weight:900;text-transform:uppercase;letter-spacing:-.5px;margin:18px 0}
+h2{font-size:clamp(26px,3.6vw,40px);line-height:1.1;font-weight:900;text-transform:uppercase;margin:14px 0 12px}
+.verde{color:var(--v)}
+.sub{color:var(--s);font-size:18px;max-width:620px}
+.centro{text-align:center}.centro .sub{margin:0 auto}
+.hero{padding:64px 0 70px;background:radial-gradient(ellipse at 70% 10%,rgba(60,204,12,.16),transparent 55%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.mini{color:#7d7d7d;font-size:12px;margin-top:14px}
+/* painel simulado */
+.painel{background:var(--card);border:1px solid var(--borda);border-radius:20px;padding:16px;box-shadow:0 30px 80px rgba(60,204,12,.12)}
+.painel-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--s);margin-bottom:10px}
+.ao-vivo{display:flex;align-items:center;gap:6px;color:var(--v);font-weight:700}
+.ao-vivo i{width:8px;height:8px;border-radius:50%;background:var(--v);animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.2}}
+.simu{background:#2a2a2a;color:#ddd;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;letter-spacing:.4px}
+canvas{display:block;width:100%;border-radius:12px;background:#050505}
+.log{margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--s);height:74px;overflow:hidden}
+.log div{padding:3px 0;border-bottom:1px dashed #1e1e1e;animation:entra .4s}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}}
+.log b.c{color:var(--v)}.log b.vd{color:var(--r)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-20px}
+.stat{background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:20px;text-align:center}
+.stat strong{display:block;font-size:30px;font-weight:900;color:var(--v)}
+.stat span{color:var(--s);font-size:13.5px}
+/* robôs */
+.robos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.robo{background:linear-gradient(180deg,#121212,#0a0a0a);border:1px solid var(--borda);border-radius:20px;padding:18px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.robo:hover{border-color:var(--v);transform:translateY(-4px)}
+.robo .nome{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.robo h3{font-size:20px;font-weight:900;text-transform:uppercase}
+.robo .status{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#1d1d1d;color:var(--s);transition:all .3s}
+.robo .status.on{background:rgba(60,204,12,.15);color:var(--v)}
+.robo .status.vend{background:rgba(255,77,77,.12);color:var(--r)}
+.robo canvas{height:150px}
+.robo p{color:var(--s);font-size:14.5px;margin:12px 0}
+.robo ul{list-style:none;font-size:14px}
+.robo li{padding:5px 0 5px 24px;position:relative}
+.robo li:before{content:"✓";position:absolute;left:0;color:var(--v);font-weight:900}
+.pts{display:flex;align-items:baseline;gap:8px;margin-top:12px}.pts strong{font-size:26px;font-weight:900;color:var(--v)}.pts span{font-size:12px;color:var(--s)}
+.vid{position:relative;max-width:380px;margin:0 auto;border-radius:26px;overflow:hidden;border:2px solid rgba(60,204,12,.5);box-shadow:0 30px 80px rgba(60,204,12,.18);background:#000;aspect-ratio:9/16}
+.vid video{display:block;width:100%;height:100%;object-fit:cover}
+#som{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--v);color:#000;border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
+.prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;align-items:start}
+.prints figure{border-radius:18px;overflow:hidden;border:1px solid var(--borda);background:#0b0b0b}
+.prints img{display:block;width:100%;height:auto}
+.ritmo{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--s);margin-top:10px}.barras{display:flex;gap:4px}.barras i{width:22px;height:6px;border-radius:3px;background:#262626}.barras i.on{background:var(--v)}
+.placeholder{outline:2px dashed #f5b400;outline-offset:3px}
+/* feedbacks */
+.feeds{columns:3 260px;column-gap:16px;margin-top:40px}
+.feed{break-inside:avoid;margin-bottom:16px;border:2px dashed #3a3a3a;border-radius:16px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#6d6d6d;font-size:14px;text-align:center;padding:20px;background:#0b0b0b}
+.feed:nth-child(2n){min-height:300px}.feed:nth-child(3n){min-height:260px}
+.feed b{color:#f5b400;display:block;margin-bottom:6px}
+/* comparação */
+.comp{margin-top:40px;border:1px solid var(--borda);border-radius:20px;overflow:hidden}
+.comp table{width:100%;border-collapse:collapse;font-size:15px}
+.comp th,.comp td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--borda)}
+.comp th{background:#0e0e0e;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--s)}
+.comp th.alpha{color:var(--v)}
+.comp td:nth-child(2){color:#ff7676}.comp td:nth-child(3){color:var(--v);font-weight:700;background:rgba(60,204,12,.04)}
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.passo{background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:26px}
+.passo .n{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--ve),var(--vc));color:#000;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.passo h3{font-size:18px;margin-bottom:6px}.passo p{color:var(--s);font-size:14.5px}
+/* oferta */
+.oferta{background:radial-gradient(ellipse at 50% 0%,rgba(60,204,12,.18),transparent 60%)}
+.preco{max-width:520px;margin:40px auto 0;background:var(--card);border:2px solid var(--v);border-radius:24px;padding:34px 28px;text-align:center;box-shadow:0 0 60px rgba(60,204,12,.18);position:relative}
+.selo{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--v);color:#000;font-weight:900;font-size:12px;padding:6px 14px;border-radius:999px;letter-spacing:.6px;white-space:nowrap}
+.preco .pratica{font-size:clamp(22px,6vw,30px);font-weight:900;color:var(--s);letter-spacing:.5px;margin-top:10px}
+.preco .teste7{font-size:clamp(40px,12vw,64px);font-weight:900;line-height:1.02;margin-top:8px}.preco .teste7 span{color:var(--v);text-shadow:0 0 22px rgba(60,204,12,.45)}
+.preco .plano{display:inline-block;margin-top:6px;background:rgba(60,204,12,.12);border:2px solid var(--v);color:var(--v);text-transform:uppercase;font-weight:900;letter-spacing:.8px;font-size:clamp(18px,5.2vw,24px);white-space:nowrap;padding:10px 20px;border-radius:14px;box-shadow:0 0 24px rgba(60,204,12,.3)}
+.preco .valor{font-size:64px;font-weight:900;line-height:1;margin:14px 0 4px}
+.preco .valor small{font-size:28px;vertical-align:baseline;margin-right:6px}
+.preco .avista{font-size:24px;font-weight:900;margin-top:14px;color:var(--v)}.preco .avista small{font-size:16px;margin-right:4px;vertical-align:baseline}.preco .avista span{font-size:16px;color:var(--s);font-weight:600}
+.preco .ou{color:var(--s);font-size:16px;margin-top:8px}.preco .ou b{color:var(--t)}
+.preco .valor{color:var(--t)}
+.preco .parc{color:var(--vc);font-size:15px;font-weight:800;margin-top:6px;text-shadow:0 0 12px rgba(108,216,24,.55)}
+.preco ul{list-style:none;text-align:left;margin:24px 0;font-size:15px}
+.preco li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid #1c1c1c}
+.preco li:before{content:"✓";position:absolute;left:4px;color:var(--v);font-weight:900}
+.preco .btn{width:100%}
+.selos{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px;color:var(--s);font-size:12.5px}
+/* garantia */
+.garantia{display:flex;gap:28px;align-items:center;background:var(--card);border:1px solid var(--borda);border-radius:22px;padding:32px;max-width:860px;margin:0 auto}
+.escudo{flex:none;width:120px;height:120px;border-radius:50%;border:3px solid var(--v);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:var(--v);box-shadow:0 0 30px rgba(60,204,12,.25)}
+.escudo b{font-size:42px;line-height:1}.escudo span{font-size:12px;letter-spacing:.6px}
+.garantia p{color:var(--s)}
+/* faq */
+.faq{max-width:820px;margin:36px auto 0}
+details{background:var(--card);border:1px solid var(--borda);border-radius:14px;margin-bottom:10px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--v);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--s);padding:0 0 18px;font-size:15px}
+footer{border-top:1px solid var(--borda);padding:40px 0;color:#6d6d6d;font-size:12.5px;text-align:center}
+footer .aviso{max-width:780px;margin:0 auto 14px}
+.flutua{position:fixed;bottom:14px;left:14px;right:14px;z-index:30;display:none}
+.flutua .btn{width:100%;animation:none}
+@media(max-width:900px){
+ .vid{max-width:340px;order:-1}
+ .hero .wrap{grid-template-columns:1fr}
+ .menu{display:none}
+ .stats{grid-template-columns:repeat(2,1fr);margin-top:0}
+ .robos,.passos{grid-template-columns:1fr}
+ .prints{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.prints figure{flex:0 0 78%;scroll-snap-align:center}
+ .garantia{flex-direction:column;text-align:center}
+ .comp th,.comp td{padding:12px 10px;font-size:13.5px}
+ .flutua{display:block} footer{padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+
+<div class="topo">Veja na prática: teste os 3 robôs por 7 dias</div>
+
+<nav><div class="wrap">
+ <a class="marca" href="#"><img src="../logo.jpg" alt="">ALPHA TRADER</a>
+ <div class="menu"><a href="#robos">Robôs</a><a href="#comunidade">Comunidade</a><a href="#como">Como funciona</a><a href="#oferta">Teste 7 dias</a><a href="#faq">Dúvidas</a></div>
+ <a class="btn sm" href="https://chat.whatsapp.com/FSPYX7SPX6NHW7sxZJE2Ay" target="_blank" rel="noopener">Quero testar</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <div>
+  <span class="tag">Robôs para o Profit · Mini índice (WIN)</span>
+  <h1>Pare de operar no <span class="verde">emocional.</span> Deixe o robô executar o plano.</h1>
+  <p class="sub">3 robôs que rodam na sua conta do Profit e cumprem entrada, stop e alvo sem medo, sem ganância e sem hesitar. Você define o risco. Ele executa.</p>
+  <div class="ctas"><a class="btn" href="https://chat.whatsapp.com/FSPYX7SPX6NHW7sxZJE2Ay" target="_blank" rel="noopener">Quero testar por 7 dias</a><a class="btn ghost" href="#robos">Ver os robôs operando</a></div>
+  <p class="mini">Day trade envolve risco. Resultados passados não garantem resultados futuros.</p>
+ </div>
+ <div class="vid">
+  <video id="vid" src="../video-2-robos.mp4" poster="../video-capa.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <button id="som" type="button">🔊 Ativar som</button>
+ </div>
+</div></header>
+
+<div class="wrap"><div class="stats">
+ <div class="stat"><strong>+90%</strong><span>de taxa de acerto no histórico*</span></div>
+ <div class="stat"><strong>100%</strong><span>automático: entrada, stop e alvo</span></div>
+ <div class="stat"><strong>3</strong><span>perfis: agressivo, moderado e conservador</span></div>
+ <div class="stat"><strong>7 dias</strong><span>para testar na prática</span></div>
+</div><p class="mini centro">*Taxa de acerto histórica. Resultados passados não garantem resultados futuros.</p></div>
+
+<section id="robos"><div class="wrap centro">
+ <span class="tag">Conheça os robôs</span>
+ <h2>Três estratégias. <span class="verde">Uma disciplina.</span></h2>
+ <p class="sub">Os três operam o mini índice (WIN) com a mesma base e taxa de acerto acima de 90% no histórico. Muda o ritmo e o risco: você liga o que combina com o seu perfil.</p>
+ <div class="robos" style="text-align:left">
+  <div class="robo"><div class="nome"><h3>🔥 Agressivo</h3><span class="status" id="st0">AGUARDANDO</span></div>
+   <canvas id="r0" height="150"></canvas>
+   <div class="pts"><strong>+3.000 pts</strong><span>média diária histórica*</span></div>
+   <div class="ritmo"><span>Ritmo de operação</span><span class="barras"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+   <p>Para quem aceita dias de oscilação forte em troca de buscar movimentos maiores nos dias bons.</p>
+   <ul><li>Renko 4: mais rápido, faz mais operações</li><li>Alvo de 150 pontos</li><li>Trailing stop para buscar movimentos maiores</li></ul></div>
+  <div class="robo"><div class="nome"><h3>⚖️ Moderado</h3><span class="status" id="st1">AGUARDANDO</span></div>
+   <canvas id="r1" height="150"></canvas>
+   <div class="pts"><strong>+2.000 pts</strong><span>média diária histórica*</span></div>
+   <div class="ritmo"><span>Ritmo de operação</span><span class="barras"><i class="on"></i><i class="on"></i><i class=""></i></span></div>
+   <p>No meio do caminho entre frequência e cautela.</p>
+   <ul><li>Renko 8: mais seletivo</li><li>Alvo curto de 50 pontos, com trailing</li><li>Filtro ADX: opera só com mercado lateral, sem tendência forte</li></ul></div>
+  <div class="robo"><div class="nome"><h3>🛡️ Conservador</h3><span class="status" id="st2">AGUARDANDO</span></div>
+   <canvas id="r2" height="150"></canvas>
+   <div class="pts"><strong>+1.000 pts</strong><span>média diária histórica*</span></div>
+   <div class="ritmo"><span>Ritmo de operação</span><span class="barras"><i class="on"></i><i class=""></i><i class=""></i></span></div>
+   <p>Para quem prioriza controlar a perda.</p>
+   <ul><li>Renko 8, alvo de 50 pontos</li><li>Filtro ADX mais rígido</li><li>Sem trailing: entra, pega o alvo e sai</li></ul></div>
+ </div>
+ <p class="mini">*Média diária histórica de pontos no mini índice (WIN), por contrato. Não é garantia: há dias de perda, e resultados passados não garantem resultados futuros. Os gráficos acima são simulação ilustrativa do funcionamento, não operações reais.</p>
+ <div class="ctas" style="justify-content:center"><a class="btn" href="https://chat.whatsapp.com/FSPYX7SPX6NHW7sxZJE2Ay" target="_blank" rel="noopener">Quero testar por 7 dias</a></div>
+</div></section>
+
+<section id="comunidade" style="background:#050505"><div class="wrap centro">
+ <span class="tag">Comunidade VIP</span>
+ <h2>Operações todos os dias. <span class="verde">Resultados todos os dias.</span></h2>
+ <p class="sub">Dentro da comunidade VIP no WhatsApp os robôs são acompanhados ao vivo: operações todos os dias e o resultado de cada dia postado no grupo, com print da plataforma.</p>
+ <div class="prints">
+  <figure><img src="../comunidade-1.jpg" alt="Post na comunidade: resultado do robô às 11h" loading="lazy"></figure>
+  <figure><img src="../comunidade-2.jpg" alt="Post na comunidade: fechamento da semana do modelo Agressivo" loading="lazy"></figure>
+  <figure><img src="../comunidade-3.jpg" alt="Post na comunidade: fechamento da semana do modelo Conservador" loading="lazy"></figure>
+ </div>
+ <p class="mini">Prints reais da Comunidade Alpha Bots no WhatsApp. Resultados passados não garantem resultados futuros. Day trade envolve risco.</p>
+ <div class="ctas" style="justify-content:center"><a class="btn" href="https://chat.whatsapp.com/FSPYX7SPX6NHW7sxZJE2Ay" target="_blank" rel="noopener">Entrar na comunidade VIP GRÁTIS</a></div>
+</div></section>
+
+<section><div class="wrap centro">
+ <span class="tag">Manual x Robô</span>
+ <h2>Por que operar <span class="verde">com robô</span></h2>
+ <div class="comp"><table>
+  <tr><th></th><th>Operando no manual</th><th class="alpha">Com os robôs Alpha</th></tr>
+  <tr><td>Stop</td><td>Arrasta o stop torcendo pra voltar</td><td>Stop executado sempre</td></tr>
+  <tr><td>Depois de um loss</td><td>Vingança e mão pesada</td><td>Segue o mesmo plano</td></tr>
+  <tr><td>Alvo</td><td>Sai cedo com medo</td><td>Alvo e parcial no ponto definido</td></tr>
+  <tr><td>Limite do dia</td><td>"Só mais uma"</td><td>Desliga sozinho no limite</td></tr>
+  <tr><td>Tempo de tela</td><td>Preso no gráfico o pregão todo</td><td>Robô opera, você acompanha</td></tr>
+ </table></div>
+</div></section>
+
+<section id="como" style="background:#050505"><div class="wrap centro">
+ <span class="tag">Como funciona</span>
+ <h2>Em 3 passos <span class="verde">você está operando</span></h2>
+ <div class="passos" style="text-align:left">
+  <div class="passo"><div class="n">1</div><h3>Entre na comunidade</h3><p>Grátis, pelo WhatsApp. Lá você vê as operações e os resultados todos os dias e começa o teste de 7 dias.</p></div>
+  <div class="passo"><div class="n">2</div><h3>Instale no Profit</h3><p>Passo a passo em vídeo para importar e configurar os robôs na sua conta.</p></div>
+  <div class="passo"><div class="n">3</div><h3>Defina o risco e ligue</h3><p>Você escolhe contratos, stop diário e horário. O robô executa o plano.</p></div>
+ </div>
+</div></section>
+
+<section id="oferta" class="oferta"><div class="wrap centro">
+ <span class="tag">Teste</span>
+ <h2>Veja os 3 robôs <span class="verde">na prática</span></h2>
+ <div class="preco">
+  <div class="selo">TESTE OS 3 ROBÔS</div>
+  <div class="pratica">VEJA NA PRÁTICA...</div>
+  <div class="teste7">TESTE POR<br><span>7 DIAS.</span></div>
+  <ul>
+   <li>Os 3 robôs: Agressivo, Moderado e Conservador</li>
+   <li>Atualizações durante 12 meses</li>
+   <li>Vídeo de instalação e configuração</li>
+   <li>Grupo VIP exclusivo para membros</li>
+   <li>Consultoria individual personalizada</li>
+   <li>Suporte direto</li>
+     </ul>
+  <a class="btn" id="checkout" href="https://chat.whatsapp.com/FSPYX7SPX6NHW7sxZJE2Ay" target="_blank" rel="noopener">Entrar na comunidade e testar</a>
+  <div class="selos"><span>Comunidade no WhatsApp</span><span>Grátis para entrar</span></div>
+ </div>
+</div></section>
+
+<section id="faq" style="background:#050505"><div class="wrap centro">
+ <span class="tag">Dúvidas</span>
+ <h2>Perguntas <span class="verde">frequentes</span></h2>
+ <div class="faq" style="text-align:left">
+  <details><summary>Preciso ter experiência em day trade?</summary><p>Não precisa ser experiente, mas precisa entender o risco. O vídeo de instalação mostra como configurar contratos, stop diário e horário antes de ligar.</p></details>
+  <details><summary>Em qual plataforma funciona?</summary><p>Na Profit (Nelogica), operando o mini índice (WIN). O robô é um software que roda na sua própria conta: você mantém o controle do dinheiro e das configurações.</p></details>
+  <details><summary>O robô garante lucro?</summary><p>Não. Nenhum robô ou estratégia garante lucro. O robô executa o plano com disciplina, sem emoção, mas o mercado tem dias de perda. Day trade envolve risco e resultados passados não garantem resultados futuros.</p></details>
+  <details><summary>Qual robô eu escolho?</summary><p>Depende do quanto de oscilação você aceita. O Agressivo opera mais e busca movimentos maiores, com dias de oscilação forte. O Moderado fica no meio. O Conservador é o mais seletivo e prioriza controlar a perda. Você recebe os três e pode trocar quando quiser.</p></details>
+  <details><summary>Posso usar os três robôs ao mesmo tempo?</summary><p>Pode. Você decide quais ligar e com quantos contratos, de acordo com o seu capital e o seu perfil de risco.</p></details>
+  <details><summary>Como faço o teste de 7 dias?</summary><p>Entre na comunidade grátis no WhatsApp pelo botão desta página. Lá você acompanha as operações e os resultados todos os dias e fala direto com a gente para começar o teste.</p></details>
+  <details><summary>Tem suporte?</summary><p>Sim. Suporte direto e a comunidade no WhatsApp, com operações e conteúdo todo dia.</p></details>
+ </div>
+ <div class="ctas" style="justify-content:center;margin-top:34px"><a class="btn" href="https://chat.whatsapp.com/FSPYX7SPX6NHW7sxZJE2Ay" target="_blank" rel="noopener">Quero testar por 7 dias</a></div>
+</div></section>
+
+<footer><div class="wrap">
+ <p class="aviso"><b>Aviso de risco:</b> day trade envolve risco e pode resultar em perdas. Resultados passados não garantem resultados futuros. Os robôs são softwares de automação que rodam na conta do próprio usuário; não são recomendação de investimento nem gestão de recursos. As animações desta página são simulações ilustrativas do funcionamento.</p>
+ <p>© 2026 Alpha Trader · Alpha Bots</p>
+</div></footer>
+
+<div class="flutua"><a class="btn" href="https://chat.whatsapp.com/FSPYX7SPX6NHW7sxZJE2Ay" target="_blank" rel="noopener">Teste por 7 dias</a></div>
+
+<script>
+// Simulação ilustrativa: candles aleatórios com marcações de entrada/saída
+function Sim(canvas,opts){
+ this.c=canvas;this.x=canvas.getContext('2d');this.o=Object.assign({n:46,vol:1,log:null,status:null,nome:'ROBÔ',alvo:150,stop:100},opts);
+ this.cs=[];var p=128000;for(var i=0;i<this.o.n;i++){var c=this.novo(p);this.cs.push(c);p=c.c}
+ this.pos=null;this.marks=[];this.cool=6;this.resize();var s=this;window.addEventListener('resize',function(){s.resize()});
+}
+Sim.prototype.resize=function(){var d=window.devicePixelRatio||1,w=this.c.clientWidth,h=this.c.clientHeight||this.c.height;this.c.width=w*d;this.c.height=h*d;this.x.setTransform(d,0,0,d,0,0);this.W=w;this.H=h;this.draw()};
+Sim.prototype.novo=function(p){var tr=this.tr||0;if(Math.random()<.12)this.tr=(Math.random()-.45)*30;var o=p,c=o+tr+(Math.random()-.5)*70*this.o.vol;var h=Math.max(o,c)+Math.random()*30,l=Math.min(o,c)-Math.random()*30;return{o:o,c:Math.round(c/5)*5,h:h,l:l}};
+Sim.prototype.passo=function(){
+ var u=this.cs[this.cs.length-1],n=this.novo(u.c);this.cs.push(n);this.cs.shift();this.marks.forEach(function(m){m.i--});this.marks=this.marks.filter(function(m){return m.i>=0});
+ var i=this.cs.length-1;
+ if(this.pos){var p=this.pos,ganho=(n.c-p.e)*p.d;
+  if(ganho>=p.alvo||ganho<=-p.stop){var res=ganho>=p.alvo?p.alvo:-p.stop;this.marks.push({i:i,y:p.e+res*p.d,t:res>0?'ALVO':'STOP',cor:res>0?'#3CCC0C':'#ff4d4d'});
+   this.lg((res>0?'<b class="c">ALVO</b> ':'<b class="vd">STOP</b> ')+this.o.nome+' '+(res>0?'+':'')+res+' pts');this.pos=null;this.cool=4;this.st('AGUARDANDO','')}
+ }else if(--this.cool<=0&&Math.random()<.35){var d=n.c>this.cs[i-3].c?1:-1;this.pos={e:n.c,d:d,alvo:this.o.alvo,stop:this.o.stop};
+  this.marks.push({i:i,y:n.c,t:d>0?'COMPRA':'VENDA',cor:d>0?'#3CCC0C':'#ff4d4d',seta:d});
+  this.lg((d>0?'<b class="c">COMPRA</b> ':'<b class="vd">VENDA</b> ')+this.o.nome+' @ '+n.c.toLocaleString('pt-BR')+' · alvo '+this.o.alvo);this.st(d>0?'COMPRADO':'VENDIDO',d>0?'on':'vend')}
+ this.draw()};
+Sim.prototype.lg=function(t){if(!this.o.log)return;var el=document.createElement('div'),h=new Date();el.innerHTML='<span>'+h.toLocaleTimeString('pt-BR').slice(0,5)+'</span> '+t;this.o.log.prepend(el);while(this.o.log.children.length>4)this.o.log.lastChild.remove()};
+Sim.prototype.st=function(t,c){if(!this.o.status)return;this.o.status.textContent=t;this.o.status.className='status '+c};
+Sim.prototype.draw=function(){var x=this.x,W=this.W,H=this.H;if(!W)return;x.clearRect(0,0,W,H);
+ var hi=-1e9,lo=1e9;this.cs.forEach(function(c){hi=Math.max(hi,c.h);lo=Math.min(lo,c.l)});if(this.pos){hi=Math.max(hi,this.pos.e+170);lo=Math.min(lo,this.pos.e-170)}
+ var pad=14,y=function(v){return pad+(hi-v)/(hi-lo)*(H-pad*2)},cw=(W-50)/this.cs.length;
+ x.strokeStyle='#141414';x.lineWidth=1;for(var g=1;g<5;g++){x.beginPath();x.moveTo(0,H*g/5);x.lineTo(W,H*g/5);x.stroke()}
+ if(this.pos){var p=this.pos;[[p.e,'#888'],[p.e+p.alvo*p.d,'#3CCC0C'],[p.e-p.stop*p.d,'#ff4d4d']].forEach(function(a){x.setLineDash([4,4]);x.strokeStyle=a[1];x.beginPath();x.moveTo(0,y(a[0]));x.lineTo(W-50,y(a[0]));x.stroke();x.setLineDash([])})}
+ this.cs.forEach(function(c,i){var cx=i*cw+cw/2,up=c.c>=c.o;x.strokeStyle=x.fillStyle=up?'#3CCC0C':'#ff4d4d';x.beginPath();x.moveTo(cx,y(c.h));x.lineTo(cx,y(c.l));x.stroke();var t=y(Math.max(c.o,c.c)),b=y(Math.min(c.o,c.c));x.fillRect(cx-cw*.32,t,cw*.64,Math.max(1.5,b-t))});
+ x.font='bold 10px system-ui';this.marks.forEach(function(m){var cx=m.i*cw+cw/2,yy=y(m.y);x.fillStyle=m.cor;x.beginPath();x.arc(cx,yy,4,0,7);x.fill();x.fillText(m.t,Math.min(cx+6,W-90),yy+(m.seta>0?16:-8))});
+ var u=this.cs[this.cs.length-1];x.fillStyle=u.c>=u.o?'#3CCC0C':'#ff4d4d';x.fillRect(W-48,y(u.c)-9,46,18);x.fillStyle='#000';x.font='bold 10px system-ui';x.fillText(Math.round(u.c/1000)+'.'+String(u.c%1000).padStart(3,'0'),W-45,y(u.c)+4)};
+var cfg=[{nome:'Agressivo',alvo:150,stop:100,vol:1.2},{nome:'Moderado',alvo:50,stop:60,vol:.7},{nome:'Conservador',alvo:50,stop:50,vol:.6}];
+var rs=cfg.map(function(c,k){return new Sim(document.getElementById('r'+k),{n:34,vol:c.vol,alvo:c.alvo,stop:c.stop,status:document.getElementById('st'+k),nome:c.nome})});
+rs.forEach(function(r,k){setTimeout(function(){setInterval(function(){r.passo()},[650,1000,1300][k])},k*300)});
+(function(){var v=document.getElementById('vid'),b=document.getElementById('som');b.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}b.textContent=v.muted?'🔊 Ativar som':'🔇 Tirar som'})})();
+</script>
+</body>
+</html>
